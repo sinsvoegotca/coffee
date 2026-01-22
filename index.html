@@ -1,0 +1,316 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Kintsugi Coffee — обжарка и бар</title>
+  <meta name="description" content="Кофейная обжарка и бар: сезонное меню, зерно, подписка, события. Заказ онлайн без лишнего." />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip" href="#main">Перейти к содержимому</a>
+
+  <header class="topbar" id="top">
+    <div class="wrap topbar__inner">
+      <div class="logo" aria-label="Kintsugi Coffee">
+        <span class="logo__mark" aria-hidden="true"></span>
+        <span class="logo__text">
+          <span class="logo__name">Kintsugi</span>
+          <span class="logo__sub">coffee roasters</span>
+        </span>
+      </div>
+
+      <nav class="nav" aria-label="Навигация">
+        <button class="nav__btn" id="navBtn" aria-expanded="false" aria-controls="navMenu">
+          Меню
+        </button>
+        <div class="nav__menu" id="navMenu">
+          <a class="nav__link" href="#beans">Зерно</a>
+          <a class="nav__link" href="#menu">Бар</a>
+          <a class="nav__link" href="#story">История</a>
+          <a class="nav__link" href="#events">События</a>
+          <a class="nav__link" href="#visit">Где мы</a>
+        </div>
+      </nav>
+
+      <div class="actions">
+        <button class="btn btn--ghost" id="openSub" type="button">Подписка</button>
+        <button class="btn btn--primary" id="openCart" type="button">
+          Корзина <span class="pill" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+    <div class="progress" aria-hidden="true"><div class="progress__bar" id="progressBar"></div></div>
+  </header>
+
+  <main id="main">
+    <section class="hero">
+      <div class="wrap hero__grid">
+        <div class="hero__copy">
+          <p class="kicker">Обжарка • бар • подписка</p>
+          <h1 class="hero__title">Тёплый кофе без шума. Чистый вкус, аккуратный сервис.</h1>
+          <p class="hero__lead">
+            Еженедельная обжарка, прозрачные профили, понятные карточки зерна.
+            Заказ онлайн — без регистрации.
+          </p>
+
+          <div class="hero__cta">
+            <a class="btn btn--primary" href="#beans">Выбрать зерно</a>
+            <button class="btn btn--ghost" id="openReserve" type="button">Забронировать стол</button>
+          </div>
+
+          <div class="metrics" aria-label="Факты">
+            <div class="metric">
+              <div class="metric__n">48h</div>
+              <div class="metric__t">от обжарки до отправки</div>
+            </div>
+            <div class="metric">
+              <div class="metric__n">3</div>
+              <div class="metric__t">уровня обжарки</div>
+            </div>
+            <div class="metric">
+              <div class="metric__n">0</div>
+              <div class="metric__t">лишних действий в заказе</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero__panel" aria-label="Витрина">
+          <div class="card card--hero">
+            <div class="card__head">
+              <div class="stamp">сезон</div>
+              <div class="card__meta">Эфиопия • washed</div>
+            </div>
+            <div class="card__body">
+              <h2 class="card__title">Yirgacheffe</h2>
+              <p class="card__desc">Жасмин, цитрус, белый чай. Средняя обжарка для фильтра.</p>
+
+              <div class="taste">
+                <div class="taste__row"><span>Сладость</span><span class="bar"><i style="width:78%"></i></span></div>
+                <div class="taste__row"><span>Кислотность</span><span class="bar"><i style="width:62%"></i></span></div>
+                <div class="taste__row"><span>Тело</span><span class="bar"><i style="width:45%"></i></span></div>
+              </div>
+
+              <div class="hero__mini">
+                <button class="btn btn--primary add" data-id="ethiopia" type="button">В корзину</button>
+                <button class="btn btn--ghost" id="openLightbox" type="button">Галерея</button>
+              </div>
+            </div>
+          </div>
+
+          <div class="paper" aria-hidden="true"></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="beans">
+      <div class="wrap">
+        <header class="head">
+          <h2 class="h2">Зерно</h2>
+          <p class="muted">Выбирай по методу приготовления, обжарке и профилю вкуса.</p>
+
+          <div class="controls">
+            <div class="seg" role="tablist" aria-label="Метод">
+              <button class="seg__b is-on" type="button" data-method="all">Все</button>
+              <button class="seg__b" type="button" data-method="filter">Фильтр</button>
+              <button class="seg__b" type="button" data-method="espresso">Эспрессо</button>
+              <button class="seg__b" type="button" data-method="milk">С молоком</button>
+            </div>
+
+            <label class="search">
+              <span class="sr">Поиск</span>
+              <input id="beanSearch" type="search" placeholder="Поиск: страна, ноты, профиль" autocomplete="off" />
+            </label>
+
+            <label class="select">
+              <span class="sr">Сортировка</span>
+              <select id="beanSort">
+                <option value="season">Сезонное</option>
+                <option value="priceAsc">Дешевле</option>
+                <option value="priceDesc">Дороже</option>
+              </select>
+            </label>
+          </div>
+        </header>
+
+        <div class="grid" id="beanGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="menu">
+      <div class="wrap">
+        <header class="head head--row">
+          <div>
+            <h2 class="h2">Бар</h2>
+            <p class="muted">Меню сделано как табы: напитки, еда, десерты.</p>
+          </div>
+
+          <div class="tabs" role="tablist" aria-label="Табы меню">
+            <button class="tab is-on" type="button" data-tab="drinks" role="tab" aria-selected="true">Напитки</button>
+            <button class="tab" type="button" data-tab="food" role="tab" aria-selected="false">Еда</button>
+            <button class="tab" type="button" data-tab="dessert" role="tab" aria-selected="false">Десерты</button>
+          </div>
+        </header>
+
+        <div class="menu" id="menuWrap"></div>
+      </div>
+    </section>
+
+    <section class="section" id="story">
+      <div class="wrap story">
+        <div class="story__left">
+          <h2 class="h2">История</h2>
+          <p class="muted">
+            Kintsugi — про аккуратные швы и уважение к материалу. Мы так же подходим к зерну:
+            без маскирующей обжарки, с ясным описанием профиля и стабильной чашкой.
+          </p>
+
+          <div class="list">
+            <div class="li">
+              <div class="li__k">Профиль</div>
+              <div class="li__v">описание вкуса, методы, рекомендации</div>
+            </div>
+            <div class="li">
+              <div class="li__k">Контроль</div>
+              <div class="li__v">кривая обжарки, дегустация, повторяемость</div>
+            </div>
+            <div class="li">
+              <div class="li__k">Сервис</div>
+              <div class="li__v">заказ без регистрации, быстрый чек-аут</div>
+            </div>
+          </div>
+
+          <button class="btn btn--ghost" id="openChangelog" type="button">Что внутри сайта</button>
+        </div>
+
+        <div class="story__right">
+          <div class="poster">
+            <div class="poster__paper"></div>
+            <div class="poster__ink">
+              <div class="poster__top">
+                <span class="poster__tag">профиль недели</span>
+                <span class="poster__tag">обжарка 03</span>
+              </div>
+              <h3 class="poster__title">Фильтр: светлее, чем кажется</h3>
+              <p class="poster__text">Ноты раскрываются, когда не перегружаешь чашку. Мы показываем понятные параметры и даём простые рекомендации.</p>
+              <div class="poster__sig">Kintsugi Roastery</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section--alt" id="events">
+      <div class="wrap">
+        <header class="head">
+          <h2 class="h2">События</h2>
+          <p class="muted">Небольшая лента. Можно поменять на свои реальные анонсы.</p>
+        </header>
+
+        <div class="events" id="eventsList"></div>
+      </div>
+    </section>
+
+    <section class="section" id="visit">
+      <div class="wrap visit">
+        <div class="visit__card">
+          <h2 class="h2">Где мы</h2>
+          <p class="muted">Берлин, тихая улица рядом с парком. С собой — можно.</p>
+
+          <div class="kv">
+            <div class="kv__k">Адрес</div>
+            <div class="kv__v">Example Str. 12, Berlin</div>
+          </div>
+          <div class="kv">
+            <div class="kv__k">Часы</div>
+            <div class="kv__v">Пн–Пт 08:00–18:00, Сб–Вс 09:00–18:00</div>
+          </div>
+          <div class="kv">
+            <div class="kv__k">Контакт</div>
+            <div class="kv__v">hello@kintsugi.coffee</div>
+          </div>
+
+          <div class="visit__cta">
+            <button class="btn btn--primary" id="copyEmail" type="button">Скопировать email</button>
+            <button class="btn btn--ghost" id="openReserve2" type="button">Бронь</button>
+          </div>
+        </div>
+
+        <div class="visit__map" aria-label="Макет карты">
+          <div class="map">
+            <div class="map__grid"></div>
+            <div class="pin" aria-hidden="true"></div>
+            <div class="map__label">map placeholder</div>
+          </div>
+          <p class="muted small">Заменишь блок на реальную карту (iframe) при желании.</p>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="wrap footer__inner">
+        <div class="footer__left">
+          <div class="logo logo--small">
+            <span class="logo__mark" aria-hidden="true"></span>
+            <span class="logo__text">
+              <span class="logo__name">Kintsugi</span>
+              <span class="logo__sub">coffee roasters</span>
+            </span>
+          </div>
+          <p class="muted small">© <span id="year"></span> Kintsugi Coffee</p>
+        </div>
+
+        <div class="footer__right">
+          <a class="link" href="#top">Наверх</a>
+          <button class="link" type="button" id="openLegal">Политика</button>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Cart Drawer -->
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer__backdrop" data-close="true"></div>
+    <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+      <div class="drawer__head">
+        <h3 class="h3" id="cartTitle">Корзина</h3>
+        <button class="x" id="closeCart" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <div class="drawer__body" id="cartBody"></div>
+      <div class="drawer__foot" id="cartFoot"></div>
+    </div>
+  </aside>
+
+  <!-- Modal -->
+  <div class="modal" id="modal" aria-hidden="true">
+    <div class="modal__backdrop" data-close="true"></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <div class="modal__head">
+        <h3 class="h3" id="modalTitle">Заголовок</h3>
+        <button class="x" id="closeModal" type="button" aria-label="Закрыть">×</button>
+      </div>
+      <div class="modal__body" id="modalBody"></div>
+      <div class="modal__foot" id="modalFoot"></div>
+    </div>
+  </div>
+
+  <!-- Lightbox -->
+  <div class="lightbox" id="lightbox" aria-hidden="true">
+    <div class="lightbox__backdrop" data-close="true"></div>
+    <div class="lightbox__panel" role="dialog" aria-modal="true" aria-label="Галерея">
+      <div class="lightbox__head">
+        <div class="muted small" id="lbCaption">Галерея</div>
+        <div class="lightbox__actions">
+          <button class="btn btn--ghost" id="lbPrev" type="button">Назад</button>
+          <button class="btn btn--ghost" id="lbNext" type="button">Вперёд</button>
+          <button class="x" id="lbClose" type="button" aria-label="Закрыть">×</button>
+        </div>
+      </div>
+      <div class="lightbox__img" id="lbImg" aria-hidden="true"></div>
+      <div class="lightbox__thumbs" id="lbThumbs"></div>
+    </div>
+  </div>
+
+  <script src="./app.js"></script>
+</body>
+</html>
